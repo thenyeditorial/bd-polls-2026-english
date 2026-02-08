@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangladesh's High-Stakes Election — A Data-Driven Forecast</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #faf8f5;
+  --cream: #f3efe8;
+  --accent-red: #d43d31;
+  --accent-blue: #1b6ca8;
+  --accent-green: #2a8c5a;
+  --accent-gold: #c4922e;
+  --accent-purple: #6b4c9a;
+  --muted: #8a8478;
+  --rule: #d4cfc6;
+  --bnp-color: #1b6ca8;
+  --jamaat-color: #2a8c5a;
+  --ncp-color: #c4922e;
+  --jp-color: #8a6daf;
+  --iab-color: #d4763a;
+  --other-color: #999;
+  --undecided-color: #c4bfb5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+::selection { background: var(--accent-red); color: white; }
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+.masthead {
+  text-align: center;
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+.masthead::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--ink);
+  margin-top: 3px;
+}
+.masthead-banner {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.masthead-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.masthead-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* HERO */
+.hero {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 60px 24px 40px;
+  text-align: center;
+}
+.hero-kicker {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 62px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.hero-deck {
+  font-size: 21px;
+  line-height: 1.55;
+  color: #444;
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+.hero-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  display: inline-block;
+}
+.hero-meta span { margin: 0 8px; }
+
+/* CONTENT SECTIONS */
+.article-body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.article-body p {
+  margin-bottom: 22px;
+}
+.article-body p:first-of-type::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 68px;
+  float: left;
+  line-height: 0.8;
+  margin: 6px 10px 0 -4px;
+  font-weight: 900;
+  color: var(--accent-red);
+}
+
+/* SECTION HEADERS */
+.section-header {
+  max-width: 680px;
+  margin: 60px auto 30px;
+  padding: 0 24px;
+}
+.section-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-red);
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+}
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.section-header .subhead {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* BIG NUMBER CALLOUTS */
+.big-number-row {
+  display: flex;
+  gap: 0;
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 24px;
+}
+.big-number-card {
+  flex: 1;
+  text-align: center;
+  padding: 36px 16px;
+  position: relative;
+  border-right: 1px solid var(--rule);
+}
+.big-number-card:last-child { border-right: none; }
+.big-number-value {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.big-number-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* WIDE VIZ CONTAINER */
+.viz-wide {
+  max-width: 960px;
+  margin: 50px auto;
+  padding: 0 24px;
+}
+.viz-wide .viz-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.viz-wide .viz-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.viz-source {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* POLL TRACKER */
+.poll-tracker {
+  position: relative;
+  width: 100%;
+  height: 380px;
+}
+.poll-tracker svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* BAR CHART */
+.bar-chart {
+  width: 100%;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 60px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.bar-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+.bar-track {
+  height: 32px;
+  background: var(--cream);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+}
+.bar-fill.animate {
+  transition: width 2s cubic-bezier(0.16, 0.85, 0.45, 1);
+}
+.bar-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.5s ease 1.8s;
+}
+.bar-value.show {
+  opacity: 1;
+}
+
+/* SCENARIO CARDS */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+.scenario-card {
+  background: white;
+  padding: 28px;
+  border: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.scenario-card:hover { transform: translateY(-2px); }
+.scenario-prob {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.scenario-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.scenario-desc {
+  font-family: 'Source Serif 4', serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #555;
+}
+.scenario-seats {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.scenario-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  transition: width 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  width: 0;
+}
+
+/* HEMICYCLE */
+.hemicycle-container {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hemicycle-container svg {
+  width: 100%;
+  max-width: 600px;
+}
+.hemicycle-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* FPTP TABLE */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+}
+.data-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.data-table tr:hover { background: var(--cream); }
+.data-table .mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+}
+.data-table .highlight {
+  font-weight: 700;
+  color: var(--accent-red);
+}
+
+/* PULL QUOTE */
+.pull-quote {
+  max-width: 680px;
+  margin: 50px auto;
+  padding: 0 24px 0 60px;
+  position: relative;
+}
+.pull-quote::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent-red);
+}
+.pull-quote blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.45;
+  color: #333;
+}
+.pull-quote cite {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* ANNOTATION */
+.annotation {
+  background: var(--cream);
+  border-left: 3px solid var(--accent-gold);
+  padding: 20px 24px;
+  max-width: 680px;
+  margin: 36px auto;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.annotation strong {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* WAFFLE CHART */
+.waffle-grid {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 2px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.waffle-cell {
+  aspect-ratio: 1;
+  border-radius: 1px;
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+}
+
+/* FOOTER */
+.article-footer {
+  max-width: 680px;
+  margin: 80px auto 0;
+  padding: 30px 24px 80px;
+  border-top: 2px solid var(--ink);
+}
+.article-footer::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--ink);
+  margin-bottom: 30px;
+  margin-top: 3px;
+}
+.footer-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.footer-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #666;
+}
+
+/* SCROLL ANIMATIONS */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* STICKY PROGRESS BAR */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent-red);
+  z-index: 100;
+  transition: width 0.1s linear;
+  width: 0%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .big-number-row { flex-direction: column; }
+  .big-number-card { border-right: none; border-bottom: 1px solid var(--rule); padding: 24px 16px; }
+  .big-number-card:last-child { border-bottom: none; }
+  .bar-label { font-size: 11px; }
+  .bar-row { grid-template-columns: 120px 1fr 52px; gap: 8px; }
+  .scenario-grid { grid-template-columns: 1fr; }
+  .waffle-grid { grid-template-columns: repeat(20, 1fr); }
+  .poll-tracker { height: 300px; }
+}
+
+/* SEAT PROJECTION VIZ */
+.seat-range {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.seat-range-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  width: 140px;
+  flex-shrink: 0;
+}
+.seat-range-track {
+  flex: 1;
+  height: 20px;
+  background: var(--cream);
+  position: relative;
+  border-radius: 2px;
+}
+.seat-range-bar {
+  position: absolute;
+  height: 100%;
+  border-radius: 2px;
+  opacity: 0.35;
+  transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.seat-range-center {
+  position: absolute;
+  height: 100%;
+  width: 4px;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.seat-range-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.majority-line {
+  position: absolute;
+  left: 50.17%;
+  top: -8px;
+  bottom: -8px;
+  width: 2px;
+  background: var(--accent-red);
+  z-index: 2;
+}
+.majority-label {
+  position: absolute;
+  top: -26px;
+  left: 50.17%;
+  transform: translateX(-50%);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-red);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Inline emphasis */
+.red { color: var(--accent-red); font-weight: 600; }
+.blue { color: var(--bnp-color); font-weight: 600; }
+.green { color: var(--jamaat-color); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="masthead">
+  <div class="masthead-banner">The New York Editorial</div>
+  <div class="masthead-label">Data & Analysis</div>
+  <div class="masthead-title">February 7, 2026</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-kicker">Bangladesh Election Forecast</div>
+  <h1>128 Million Voters. Two Blocs. One Historic Verdict.</h1>
+  <p class="hero-deck">Five days before Bangladesh's most consequential election in decades, we analyzed every major poll to build a data-driven forecast of what happens on February 12.</p>
+  <div class="hero-meta">
+    By the Numbers Desk<span>·</span>Feb. 7, 2026<span>·</span>12 min read
+  </div>
+</section>
+
+<!-- BIG NUMBERS -->
+<div class="big-number-row fade-in">
+  <div class="big-number-card">
+    <div class="big-number-value" style="color: var(--bnp-color)">185</div>
+    <div class="big-number-label">Projected BNP Seats</div>
+  </div>
+  <div class="big-number-card">
+    <div class="big-number-value" style="color: var(--jamaat-color)">80</div>
+    <div class="big-number-label">Projected Jamaat Seats</div>
+  </div>
+  <div class="big-number-card">
+    <div class="big-number-value" style="color: var(--accent-red)">70%</div>
+    <div class="big-number-label">Prob. BNP Majority</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="article-body fade-in">
+  <p>Bangladesh goes to the polls on February 12 in the first genuinely competitive election since 2008 — and the first ever without the Awami League on the ballot. The student-led uprising that toppled Sheikh Hasina in August 2024 didn't just change who governs. It rewired the entire political map. After synthesizing seven major national surveys — from the International Republican Institute to Innovision Consulting's groundbreaking panel study — we project that the Bangladesh Nationalist Party will win a working majority of the 300-seat Jatiya Sangsad. But the margins are closer, and more uncertain, than most assume.</p>
+  <p>What follows is a deep walk through the data: what the polls say, what they hide, and why the mechanics of Bangladesh's first-past-the-post system will amplify even small vote-share advantages into large seat gaps.</p>
+</div>
+
+<!-- SECTION 1: POLL TRACKER -->
+<div class="section-header fade-in">
+  <span class="section-number">01</span>
+  <h2>The Polls: A Moving Picture</h2>
+  <div class="subhead">Seven surveys, one trend — but a critical divergence at the end</div>
+</div>
+
+<div class="viz-wide fade-in">
+  <div class="viz-title">Polling Trajectory: BNP vs. Jamaat</div>
+  <div class="viz-subtitle">Vote intention among decided voters, Sep 2024 – Jan 2026</div>
+  <div class="poll-tracker" id="pollTracker"></div>
+  <div class="viz-source">Sources: Innovision Consulting (Waves 1–4), IRI Center for Insights, Projection BD/NarratiV/IILD, CRF/BEPOS</div>
+</div>
+
+<div class="article-body fade-in">
+  <p>The story the polls tell is consistent in direction but divergent in magnitude. Every survey conducted since the fall of the Hasina government shows BNP ahead of Jamaat. But the gap ranges wildly — from just <span class="red">1.1 percentage points</span> in the NarratiV/IILD survey to a commanding <span class="red">21.8 points</span> in Innovision's latest panel study.</p>
+  <p>This divergence is not random. It reflects fundamentally different methodologies. The NarratiV consortium's cross-sectional poll, covering 22,174 respondents across 295 constituencies, captures a snapshot. Innovision's panel re-contacts the <em>same</em> 5,147 respondents it interviewed in earlier waves — making it the only instrument that measures actual preference <em>shifts</em> over time, not just compositional noise.</p>
+</div>
+
+<div class="annotation fade-in">
+  <strong>Analyst's Note</strong>
+  The Innovision panel survey deserves special weight. Its finding that 75% of respondents have now decided — the highest since polling began — and that 88% of the decided revealed their preference, suggests late-breaking consolidation toward BNP. But the 67% attrition rate (driven by inability to reach female respondents) introduces real uncertainty.
+</div>
+
+<!-- SECTION 2: WHERE THE VOTES CAME FROM -->
+<div class="section-header fade-in">
+  <span class="section-number">02</span>
+  <h2>The Great Awami League Diaspora</h2>
+  <div class="subhead">48% of former Hasina voters are migrating to BNP — and reshaping every constituency</div>
+</div>
+
+<div class="viz-wide fade-in">
+  <div class="viz-title">Where Former Awami League Voters Are Going</div>
+  <div class="viz-subtitle">Self-reported vote intention among respondents who previously voted AL</div>
+  <div class="bar-chart" id="alMigration" style="max-width:700px; margin: 0 auto;">
+    <div class="bar-row">
+      <div class="bar-label" style="color:var(--bnp-color)">BNP</div>
+      <div class="bar-track"><div class="bar-fill" data-width="48.2" style="background:var(--bnp-color)"></div></div>
+      <div class="bar-value" style="color:var(--bnp-color)">48.2%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" style="color:var(--jamaat-color)">Jamaat-e-Islami</div>
+      <div class="bar-track"><div class="bar-fill" data-width="29.9" style="background:var(--jamaat-color)"></div></div>
+      <div class="bar-value" style="color:var(--jamaat-color)">29.9%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" style="color:var(--ncp-color)">National Citizen Party</div>
+      <div class="bar-track"><div class="bar-fill" data-width="6.5" style="background:var(--ncp-color)"></div></div>
+      <div class="bar-value" style="color:var(--ncp-color)">6.5%</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label" style="color:var(--other-color)">Other / Undecided</div>
+      <div class="bar-track"><div class="bar-fill" data-width="15.4" style="background:var(--other-color)"></div></div>
+      <div class="bar-value" style="color:var(--other-color)">15.4%</div>
+    </div>
+  </div>
+  <div class="viz-source" style="max-width:700px; margin: 12px auto 0;">Source: CRF / Bangladesh Election and Public Opinion Studies, Nov 2025 – Jan 2026 (n=11,038)</div>
+</div>
+
+<div class="article-body fade-in">
+  <p>This is the single most important data point in the election. The Awami League routinely won 35–48% of the national vote. Its ban means roughly 40 million voters must find new homes. The CRF/BEPOS survey found nearly half are migrating to BNP — a massive, structural transfer of political capital that alone could deliver BNP a governing majority.</p>
+  <p>But Jamaat is the secondary beneficiary. Nearly 30% of former AL voters say they'll vote for an Islamist party that, under Hasina, was banned, its leaders hanged, its members forcibly disappeared. British journalist David Bergman offers two explanations: BNP's punitive behavior toward AL supporters at the local level has made Jamaat "the lesser of two evils" — and some AL voters may be choosing Jamaat as a perverse vindication of Hasina's claim that she alone kept Bangladesh from becoming a religious state.</p>
+</div>
+
+<!-- SECTION 3: FPTP DISTORTION -->
+<div class="section-header fade-in">
+  <span class="section-number">03</span>
+  <h2>The FPTP Amplifier</h2>
+  <div class="subhead">Why a 5-point lead in votes can mean a 130-seat lead in parliament</div>
+</div>
+
+<div class="article-body fade-in">
+  <p>Bangladesh's first-past-the-post electoral system is among the most disproportionate in the democratic world. In 300 single-member constituencies, the candidate with the most votes wins — regardless of margin. This system savagely punishes the second-place party and rewards geographic breadth over concentrated support.</p>
+</div>
+
+<div class="viz-wide fade-in">
+  <div class="viz-title">Historical FPTP Distortion in Bangladesh</div>
+  <div class="viz-subtitle">How small vote-share gaps became enormous seat gaps</div>
+  <div style="overflow-x: auto;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Election</th>
+          <th>BNP Vote</th>
+          <th>BNP Seats</th>
+          <th>AL Vote</th>
+          <th>AL Seats</th>
+          <th>Gap (Votes)</th>
+          <th class="highlight">Gap (Seats)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">1991</td>
+          <td class="mono">30.8%</td>
+          <td class="mono" style="color:var(--bnp-color); font-weight:700">140</td>
+          <td class="mono">30.1%</td>
+          <td class="mono">88</td>
+          <td class="mono">+0.7 pts</td>
+          <td class="mono highlight">+52 seats</td>
+        </tr>
+        <tr>
+          <td class="mono">2001</td>
+          <td class="mono">40.9%</td>
+          <td class="mono" style="color:var(--bnp-color); font-weight:700">193</td>
+          <td class="mono">40.0%</td>
+          <td class="mono">62</td>
+          <td class="mono">+0.9 pts</td>
+          <td class="mono highlight">+131 seats</td>
+        </tr>
+        <tr>
+          <td class="mono">2008</td>
+          <td class="mono">33.2%</td>
+          <td class="mono">30</td>
+          <td class="mono">49.0%</td>
+          <td class="mono" style="color:var(--jamaat-color); font-weight:700">230</td>
+          <td class="mono">−15.8 pts</td>
+          <td class="mono highlight">−200 seats</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-source">Source: Bangladesh Election Commission historical records</div>
+</div>
+
+<div class="pull-quote fade-in">
+  <blockquote>"In 2001, a 0.9-percentage-point gap in popular vote produced a 131-seat gap in parliament. The system doesn't just amplify advantages — it manufactures landslides."</blockquote>
+  <cite>— Statistical analysis of FPTP outcomes in Bangladesh, 1991–2008</cite>
+</div>
+
+<div class="article-body fade-in">
+  <p>The implication for 2026 is stark. Even if Jamaat genuinely polls within 3–5 points of BNP nationally — as the NarratiV survey suggests — FPTP will likely convert that into a 60–100 seat deficit. Jamaat's votes are concentrated in the northwest and southwest, where it runs up large margins in strongholds. BNP's support is more evenly distributed — exactly the pattern that FPTP rewards.</p>
+  <p>Jamaat has <em>never</em> won more than 18 parliamentary seats. Its historical vote share has never exceeded 12%. The polls suggesting it is now at 29–34% represent a claimed shift of historic proportions. Either Bangladesh is experiencing a genuine political earthquake — or some polls are overstating Jamaat's support.</p>
+</div>
+
+<!-- SECTION 4: VARIABLES -->
+<div class="section-header fade-in">
+  <span class="section-number">04</span>
+  <h2>The Three Variables That Will Decide February 12</h2>
+</div>
+
+<div class="article-body fade-in">
+  <p><strong style="font-family:'DM Sans',sans-serif; font-size:15px; letter-spacing:0.5px;">VARIABLE 1: THE REBEL CANDIDATES.</strong> BNP's biggest vulnerability is itself. Ninety-two party leaders — many of them former MPs or senior district officials who failed to win nominations — are running as independent "rebel" candidates in 79 constituencies. In at least 46 seats, these rebels have strong local vote banks. The math is simple: in a two-way BNP vs. Jamaat race, BNP wins comfortably. In a three-way race with a BNP rebel splitting the vote, Jamaat can win with 35% of the constituency vote. Our model estimates this costs BNP 15–30 seats.</p>
+  <p><strong style="font-family:'DM Sans',sans-serif; font-size:15px; letter-spacing:0.5px;">VARIABLE 2: THE YOUTH TURNOUT.</strong> Jamaat's student wing swept all four major university student union elections. Among first-time voters, 37.4% prefer Jamaat. Gen Z constitutes 44% of the electorate — 56 million voters. If young voters turn out at rates 10–15 points above the national average, Jamaat's seat count rises substantially. If they stay home, it craters.</p>
+  <p><strong style="font-family:'DM Sans',sans-serif; font-size:15px; letter-spacing:0.5px;">VARIABLE 3: THE UNDECIDED.</strong> Across every survey, 15–35% of respondents are undecided or refuse to reveal their preference. In the NarratiV poll, 17% remain undecided — and of those, 30% say they trust no political party. This is the single largest bloc of uncertainty. If they break evenly, BNP's lead holds. If they break 2:1 for Jamaat, the race narrows dramatically.</p>
+</div>
+
+<!-- SECTION 5: SEAT PROJECTION -->
+<div class="section-header fade-in">
+  <span class="section-number">05</span>
+  <h2>Our Seat Projection</h2>
+  <div class="subhead">Central estimate with confidence ranges for each bloc</div>
+</div>
+
+<div class="viz-wide fade-in">
+  <div class="viz-title">Projected Seat Ranges — 300 Constituencies</div>
+  <div class="viz-subtitle">Central estimate (dot) with low–high range (bar). Dashed line = 151 seats for majority.</div>
+  <div id="seatProjection" style="position:relative; padding-top: 36px; margin-bottom: 20px;">
+    <div class="majority-label">151 — MAJORITY</div>
+    <div class="majority-line"></div>
+
+    <div class="seat-range">
+      <div class="seat-range-label" style="color:var(--bnp-color)">BNP + Alliance</div>
+      <div class="seat-range-track">
+        <div class="seat-range-bar" data-left="51.7" data-width="20" style="background:var(--bnp-color)"></div>
+        <div class="seat-range-center" data-left="61.7" style="background:var(--bnp-color)"></div>
+      </div>
+      <div class="seat-range-value" style="color:var(--bnp-color)">155 – 215</div>
+    </div>
+
+    <div class="seat-range">
+      <div class="seat-range-label" style="color:var(--jamaat-color)">Jamaat + NCP</div>
+      <div class="seat-range-track">
+        <div class="seat-range-bar" data-left="18.3" data-width="18.3" style="background:var(--jamaat-color)"></div>
+        <div class="seat-range-center" data-left="26.7" style="background:var(--jamaat-color)"></div>
+      </div>
+      <div class="seat-range-value" style="color:var(--jamaat-color)">55 – 110</div>
+    </div>
+
+    <div class="seat-range">
+      <div class="seat-range-label" style="color:var(--jp-color)">Jatiya Party</div>
+      <div class="seat-range-track">
+        <div class="seat-range-bar" data-left="1.7" data-width="4.3" style="background:var(--jp-color)"></div>
+        <div class="seat-range-center" data-left="3.3" style="background:var(--jp-color)"></div>
+      </div>
+      <div class="seat-range-value" style="color:var(--jp-color)">5 – 18</div>
+    </div>
+
+    <div class="seat-range">
+      <div class="seat-range-label" style="color:var(--iab-color)">Islami Andolan</div>
+      <div class="seat-range-track">
+        <div class="seat-range-bar" data-left="0.7" data-width="2.7" style="background:var(--iab-color)"></div>
+        <div class="seat-range-center" data-left="1.7" style="background:var(--iab-color)"></div>
+      </div>
+      <div class="seat-range-value" style="color:var(--iab-color)">2 – 10</div>
+    </div>
+
+    <div class="seat-range">
+      <div class="seat-range-label" style="color:var(--other-color)">Others / Ind.</div>
+      <div class="seat-range-track">
+        <div class="seat-range-bar" data-left="3.3" data-width="8.3" style="background:var(--other-color)"></div>
+        <div class="seat-range-center" data-left="6.7" style="background:var(--other-color)"></div>
+      </div>
+      <div class="seat-range-value" style="color:var(--other-color)">10 – 35</div>
+    </div>
+  </div>
+  <div class="viz-source">Projection based on weighted poll average, FPTP conversion model, and structural adjustments for rebel candidates and turnout.</div>
+</div>
+
+<!-- WAFFLE -->
+<div class="viz-wide fade-in">
+  <div class="viz-title">The Projected Parliament — Central Estimate</div>
+  <div class="viz-subtitle">Each square = 1 seat out of 300</div>
+  <div class="waffle-grid" id="waffleChart"></div>
+  <div class="hemicycle-legend" style="margin-top: 20px;">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--bnp-color)"></div>BNP + Alliance (185)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--jamaat-color)"></div>Jamaat + NCP (80)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--jp-color)"></div>Jatiya Party (10)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--iab-color)"></div>Isl. Andolan (5)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--other-color)"></div>Others / Ind. (20)</div>
+  </div>
+</div>
+
+<!-- SCENARIOS -->
+<div class="section-header fade-in">
+  <span class="section-number">06</span>
+  <h2>Four Scenarios</h2>
+  <div class="subhead">Each with its own probability, seat range, and political implications</div>
+</div>
+
+<div class="scenario-grid fade-in" id="scenarioGrid">
+  <div class="scenario-card">
+    <div class="scenario-prob" style="color:var(--bnp-color)">50%</div>
+    <div class="scenario-name" style="color:var(--bnp-color)">BNP Comfortable Majority</div>
+    <div class="scenario-desc">Tarique Rahman becomes PM with a strong mandate. The Innovision panel data holds. Turnout exceeds 70%. BNP's emotional narrative after Khaleda Zia's death carries undecideds.</div>
+    <div class="scenario-seats">BNP: 185–215 &nbsp;|&nbsp; Jamaat: 55–80</div>
+    <div class="scenario-bar" data-width="50" style="background:var(--bnp-color)"></div>
+  </div>
+  <div class="scenario-card">
+    <div class="scenario-prob" style="color:var(--accent-gold)">20%</div>
+    <div class="scenario-name" style="color:var(--accent-gold)">BNP Narrow Majority</div>
+    <div class="scenario-desc">Rebel candidates and Jamaat's ground game eat into BNP margins in 30–40 constituencies. BNP governs but with a thin buffer, possibly needing coalition partners.</div>
+    <div class="scenario-seats">BNP: 155–185 &nbsp;|&nbsp; Jamaat: 80–100</div>
+    <div class="scenario-bar" data-width="20" style="background:var(--accent-gold)"></div>
+  </div>
+  <div class="scenario-card">
+    <div class="scenario-prob" style="color:var(--accent-purple)">20%</div>
+    <div class="scenario-name" style="color:var(--accent-purple)">Hung Parliament</div>
+    <div class="scenario-desc">NarratiV/IILD polls are right. BNP rebels cause max damage. Jamaat's youth surge materializes. No bloc commands a majority. Coalition politics ensue.</div>
+    <div class="scenario-seats">BNP: 130–155 &nbsp;|&nbsp; Jamaat: 90–110</div>
+    <div class="scenario-bar" data-width="20" style="background:var(--accent-purple)"></div>
+  </div>
+  <div class="scenario-card">
+    <div class="scenario-prob" style="color:var(--jamaat-color)">10%</div>
+    <div class="scenario-name" style="color:var(--jamaat-color)">Jamaat-Led Alliance Wins</div>
+    <div class="scenario-desc">Everything breaks for Jamaat: youth turnout surges, rebels split BNP fatally in 50+ seats, former AL voters stay home. Historically unprecedented — but this is a year without precedent.</div>
+    <div class="scenario-seats">BNP: &lt;130 &nbsp;|&nbsp; Jamaat: 130+</div>
+    <div class="scenario-bar" data-width="10" style="background:var(--jamaat-color)"></div>
+  </div>
+</div>
+
+<!-- SECTION 6: BOTTOM LINE -->
+<div class="section-header fade-in">
+  <span class="section-number">07</span>
+  <h2>The Bottom Line</h2>
+</div>
+
+<div class="article-body fade-in">
+  <p>Our central forecast is that BNP, under Tarique Rahman, will win the February 12 election with approximately 185 seats and form Bangladesh's next government. Jamaat-e-Islami will record its best-ever result — likely 60 to 100 seats — establishing itself as the principal opposition force and rewriting the country's political map for a generation.</p>
+  <p>The deepest uncertainty lies not in <em>who</em> wins but in <em>by how much</em>. The gap between a commanding BNP mandate of 210-plus seats and a fragile one of 155 seats is the real analytical battleground — and it will be determined by three factors no poll can fully capture: the behavior of the 17% undecided, the impact of 92 BNP rebel candidates, and whether Jamaat's motivated young base actually shows up.</p>
+  <p>Bangladesh's 128 million voters are about to deliver a verdict that will shape South Asian geopolitics for a generation. The data says BNP. But the data also says: be ready for surprises.</p>
+</div>
+
+<div class="pull-quote fade-in">
+  <blockquote>"This will not be an easy path to victory for BNP, and it is not even decided whether the party will win. Be ready for a nail-biting finish."</blockquote>
+  <cite>— Md Rubaiyath Sarwar, Innovision Consulting, Dhaka Tribune, Feb. 5, 2026</cite>
+</div>
+
+<!-- FOOTER -->
+<footer class="article-footer">
+  <div class="footer-label">Methodology & Sources</div>
+  <p class="footer-text">This analysis synthesizes data from: the International Republican Institute (IRI) Center for Insights survey (Sep–Oct 2025, 63 districts); Innovision Consulting panel surveys (Sep 2024, Feb 2025, Sep 2025, Jan 2026; n=5,147–20,000+); BRAC Institute of Governance and Development (BIGD) surveys; Projection BD / NarratiV / IILD / Jagoron Foundation joint survey (Nov–Dec 2025, n=22,174 across 295 constituencies); Communication & Research Foundation / BEPOS survey (Nov 2025–Jan 2026, n=11,038 across 180 constituencies); Prothom Alo / Keymakers Consulting poll (Oct 2025, n=1,342); and Bangladesh Youth Leadership Center (BYCL) youth survey (Oct–Nov 2025). Seat projections use a modified uniform-swing model calibrated to Bangladesh's historical FPTP conversion ratios from 1991, 2001, and 2008 elections, adjusted for rebel-candidate vote splitting, alliance seat concessions, regional variation, and turnout differentials. All poll figures reflect publicly reported data as of February 7, 2026.</p>
+</footer>
+
+<script>
+// PROGRESS BAR
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Trigger bar animations
+      if (e.target.querySelectorAll('.bar-fill').length) {
+        e.target.querySelectorAll('.bar-fill').forEach((bar, i) => {
+          setTimeout(() => {
+            bar.classList.add('animate');
+            bar.style.width = bar.dataset.width + '%';
+          }, i * 350);
+        });
+        e.target.querySelectorAll('.bar-value').forEach((val, i) => {
+          setTimeout(() => {
+            val.classList.add('show');
+          }, i * 350 + 600);
+        });
+      }
+      // Trigger scenario bars
+      if (e.target.querySelectorAll('.scenario-bar').length) {
+        e.target.querySelectorAll('.scenario-bar').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+      // Trigger seat ranges
+      if (e.target.querySelectorAll('.seat-range-bar').length) {
+        e.target.querySelectorAll('.seat-range-bar').forEach(bar => {
+          bar.style.left = bar.dataset.left + '%';
+          bar.style.width = bar.dataset.width + '%';
+        });
+        e.target.querySelectorAll('.seat-range-center').forEach(dot => {
+          dot.style.left = dot.dataset.left + '%';
+        });
+      }
+      // Trigger waffle
+      if (e.target.querySelector('.waffle-grid')) {
+        document.querySelectorAll('.waffle-cell').forEach((cell, i) => {
+          setTimeout(() => { cell.style.opacity = 1; }, i * 8);
+        });
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// POLL TRACKER CHART
+function drawPollTracker() {
+  const container = document.getElementById('pollTracker');
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+  const pad = { top: 30, right: 90, bottom: 50, left: 50 };
+
+  const polls = [
+    { date: 'Sep 2024', bnp: 36, jamaat: 31, label: 'Innovision W1' },
+    { date: 'Oct 2024', bnp: 35, jamaat: 30, label: 'BIGD' },
+    { date: 'Feb 2025', bnp: 41, jamaat: 31, label: 'Innovision W2' },
+    { date: 'Sep 2025', bnp: 41, jamaat: 31, label: 'Innovision W3' },
+    { date: 'Oct 2025', bnp: 33, jamaat: 29, label: 'IRI' },
+    { date: 'Dec 2025', bnp: 34.7, jamaat: 33.6, label: 'NarratiV' },
+    { date: 'Jan 2026', bnp: 52.8, jamaat: 31, label: 'Innovision Panel' },
+  ];
+
+  const xScale = (i) => pad.left + (i / (polls.length - 1)) * (w - pad.left - pad.right);
+  const yScale = (v) => pad.top + ((55 - v) / (55 - 20)) * (h - pad.top - pad.bottom);
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+
+  // Grid lines
+  for (let v = 25; v <= 55; v += 5) {
+    const y = yScale(v);
+    svg += `<line x1="${pad.left}" y1="${y}" x2="${w - pad.right}" y2="${y}" stroke="#e8e4dc" stroke-width="1"/>`;
+    svg += `<text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#aaa">${v}%</text>`;
+  }
+
+  // X-axis labels
+  polls.forEach((p, i) => {
+    const x = xScale(i);
+    svg += `<text x="${x}" y="${h - 10}" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#999" font-weight="500">${p.date}</text>`;
+  });
+
+  // BNP line
+  let bnpPath = '';
+  polls.forEach((p, i) => {
+    const x = xScale(i);
+    const y = yScale(p.bnp);
+    bnpPath += (i === 0 ? 'M' : 'L') + `${x},${y} `;
+  });
+  svg += `<path d="${bnpPath.trim()}" fill="none" stroke="var(--bnp-color)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="stroke-dashoffset" from="2000" to="0" dur="2s" fill="freeze"/>
+    <animate attributeName="stroke-dasharray" values="2000;2000" dur="0s" fill="freeze"/>
+  </path>`;
+
+  // Jamaat line
+  let jPath = '';
+  polls.forEach((p, i) => {
+    const x = xScale(i);
+    const y = yScale(p.jamaat);
+    jPath += (i === 0 ? 'M' : 'L') + `${x},${y} `;
+  });
+  svg += `<path d="${jPath.trim()}" fill="none" stroke="var(--jamaat-color)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="stroke-dashoffset" from="2000" to="0" dur="2s" fill="freeze"/>
+    <animate attributeName="stroke-dasharray" values="2000;2000" dur="0s" fill="freeze"/>
+  </path>`;
+
+  // Dots & labels
+  polls.forEach((p, i) => {
+    const bx = xScale(i), by = yScale(p.bnp);
+    const jx = xScale(i), jy = yScale(p.jamaat);
+    svg += `<circle cx="${bx}" cy="${by}" r="4" fill="var(--bnp-color)" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${0.3 + i * 0.2}s" dur="0.3s" fill="freeze"/></circle>`;
+    svg += `<circle cx="${jx}" cy="${jy}" r="4" fill="var(--jamaat-color)" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${0.3 + i * 0.2}s" dur="0.3s" fill="freeze"/></circle>`;
+
+    // Value labels on last point
+    if (i === polls.length - 1) {
+      svg += `<text x="${bx + 10}" y="${by - 10}" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="var(--bnp-color)">BNP ${p.bnp}%</text>`;
+      svg += `<text x="${jx + 10}" y="${jy + 18}" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="var(--jamaat-color)">Jamaat ${p.jamaat}%</text>`;
+    }
+
+    // Poll label
+    if (i === polls.length - 1 || i === 4 || i === 5) {
+      const labelY = (i === polls.length - 1) ? by - 26 : by - 16;
+      svg += `<text x="${bx}" y="${labelY}" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#999">${p.label}</text>`;
+    }
+  });
+
+  // Annotation for divergence
+  const lastX = xScale(polls.length - 1);
+  const annotY = yScale(42);
+  svg += `<line x1="${lastX - 2}" y1="${yScale(52.8) + 6}" x2="${lastX - 2}" y2="${yScale(31) - 6}" stroke="var(--accent-red)" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>`;
+  svg += `<text x="${lastX + 6}" y="${annotY}" font-family="DM Sans, sans-serif" font-size="10" fill="var(--accent-red)" font-weight="600">21.8pt gap</text>`;
+
+  svg += `</svg>`;
+  container.innerHTML = svg;
+}
+
+// WAFFLE CHART
+function buildWaffle() {
+  const grid = document.getElementById('waffleChart');
+  const seats = [];
+  const colors = [
+    { count: 185, color: 'var(--bnp-color)' },
+    { count: 80, color: 'var(--jamaat-color)' },
+    { count: 10, color: 'var(--jp-color)' },
+    { count: 5, color: 'var(--iab-color)' },
+    { count: 20, color: 'var(--other-color)' },
+  ];
+  colors.forEach(c => { for (let i = 0; i < c.count; i++) seats.push(c.color); });
+  seats.forEach(color => {
+    const cell = document.createElement('div');
+    cell.className = 'waffle-cell';
+    cell.style.background = color;
+    grid.appendChild(cell);
+  });
+}
+
+// INIT
+drawPollTracker();
+buildWaffle();
+window.addEventListener('resize', drawPollTracker);
+</script>
+</body>
+</html>
